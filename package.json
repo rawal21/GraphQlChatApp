@@ -6,6 +6,7 @@
   },
   "dependencies": {
     "@graphql-tools/merge": "^9.1.5",
+    "bcryptjs": "^3.0.3",
     "class-validator": "^0.14.3",
     "cors": "^2.8.5",
     "dotenv": "^16.6.1",
@@ -13,7 +14,7 @@
     "graphql": "^16.12.0",
     "graphql-ws": "^5.11.0",
     "graphql-yoga": "^5.16.2",
-    "jsonwebtoken": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
     "mongoose": "^7.2.0",
     "ws": "^8.13.0"
   },
@@ -24,6 +25,8 @@
     "@types/jsonwebtoken": "^9.0.2",
     "@types/node": "^20.3.1",
     "@types/ws": "^8.5.4",
+    "autoprefixer": "^10.4.22",
+    "postcss": "^8.5.6",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.2.0"
   }

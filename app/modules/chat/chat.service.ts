@@ -8,14 +8,23 @@ text: string;
 
 class ChatService {
 // Fetch all messages between sender and receiver, sorted by creation time
-async getMessages(senderId: string, receiverId: string) {
-return Message.find({
-$or: [
-{ senderId, receiverId },
-{ senderId: receiverId, receiverId: senderId },
-],
-}).sort({ createdAt: 1 });
+async getMessages(senderId, receiverId) {
+  const msgs = await Message.find({
+    $or: [
+      { senderId, receiverId },
+      { senderId: receiverId, receiverId: senderId },
+    ],
+  }).sort({ createdAt: 1 });
+
+  return msgs.map(m => ({
+    id: m._id.toString(),
+    senderId: m.senderId,
+    receiverId: m.receiverId,
+    text: m.text,
+    createdAt: m.createdAt.toISOString(),
+  }));
 }
+
 
 // Send a new message
 async sendMessage({ senderId, receiverId, text }: SendMessageInput) {

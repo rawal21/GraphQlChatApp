@@ -1,9 +1,11 @@
+
 import { createPubSub } from "graphql-yoga";
 import ChatService from "./chat.service";
 
 const pubSub = createPubSub<{
   NEW_MESSAGE: [
     {
+      id : string ;
       senderId: string;
       receiverId: string;
       text: string;
@@ -39,12 +41,17 @@ export const ChatResolver = {
     sendMessage: async (_: unknown, args: SendMessageArgs) => {
       const msg = await ChatService.sendMessage(args);
 
+
+
       const message = {
-        senderId: msg.senderId!,
-        receiverId: msg.receiverId!,
-        text: msg.text!,
-        createdAt: new Date(msg.createdAt!), // convert NativeDate -> JS Date
-      };
+    id: msg._id.toString(),
+    senderId: msg.senderId!,
+    receiverId: msg.receiverId!,
+    text: msg.text!,
+    createdAt: msg.createdAt.toISOString(),
+  };
+
+   console.log("sended the msg in backend" , msg)
 
       // ✅ Publish single object
       await pubSub.publish("NEW_MESSAGE", message);
@@ -57,10 +64,13 @@ export const ChatResolver = {
     newMessage: {
       subscribe: () => pubSub.subscribe("NEW_MESSAGE"),
       resolve: (
-        payload: { senderId: string; receiverId: string; text: string; createdAt: Date },
+        payload: { id : string , senderId: string; receiverId: string; text: string; createdAt: Date },
         args: SubscriptionArgs
       ) => {
-        if (payload.receiverId !== args.receiverId) return null;
+          console.log("in backend reciverid" , payload.receiverId);
+          console.log("ars id " , args.receiverId);
+        if (payload.receiverId !== args.receiverId) return console.log("the reciver id is not match..");
+        console.log("we are testiing the payload" , payload);
         return payload;
       },
     },

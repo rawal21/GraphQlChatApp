@@ -18,6 +18,8 @@ const chatSchema = /* GraphQL */ `
   type Subscription {
     newMessage(receiverId: ID!): Message!
   }
+
+
 `;
 
 export default chatSchema;
