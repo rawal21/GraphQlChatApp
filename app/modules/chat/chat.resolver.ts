@@ -9,7 +9,7 @@ const pubSub = createPubSub<{
       senderId: string;
       receiverId: string;
       text: string;
-      createdAt: Date;
+      createdAt: string;
     }
   ];
 }>();
@@ -32,7 +32,7 @@ interface MessageArgs {
 
 export const ChatResolver = {
   Query: {
-    messages: async (_: unknown, { senderId, receiverId }: MessageArgs) => {
+    messages: async (_: unknown, { senderId , receiverId }: MessageArgs) => {
       return ChatService.getMessages(senderId, receiverId);
     },
   },
@@ -53,8 +53,17 @@ export const ChatResolver = {
 
    console.log("sended the msg in backend" , msg)
 
-      // ✅ Publish single object
-      await pubSub.publish("NEW_MESSAGE", message);
+     // Publish to RECEIVER (so recipient sees message instantly)
+await pubSub.publish("NEW_MESSAGE", {
+  ...message,
+  receiverId: message.receiverId, // user being messaged
+});
+
+// Publish to SENDER (so sender also gets real-time update)
+await pubSub.publish("NEW_MESSAGE", {
+  ...message,
+  receiverId: message.senderId, // sender should also receive event
+});
 
       return message;
     },
@@ -75,6 +84,6 @@ export const ChatResolver = {
       },
     },
   },
-};
+}
 
 export default ChatResolver;

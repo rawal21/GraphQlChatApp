@@ -8,7 +8,7 @@ text: string;
 
 class ChatService {
 // Fetch all messages between sender and receiver, sorted by creation time
-async getMessages(senderId, receiverId) {
+async getMessages(senderId : string , receiverId : string) {
   const msgs = await Message.find({
     $or: [
       { senderId, receiverId },

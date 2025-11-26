@@ -38,6 +38,13 @@ class AuthService {
       user: { id: user._id, username: user.username },
     };
   }
+
+  async  fetchAllUser(){
+
+    const res = await User.find();
+    console.log("the res is in fetchAllUser" , res);
+    return res ;
+  }
 }
 
 export default new AuthService();

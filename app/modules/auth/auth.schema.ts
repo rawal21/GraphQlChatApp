@@ -14,4 +14,8 @@ export const authSchema = /* GraphQL */ `
     register(username: String!, password: String!): AuthResponse!
     login(username: String!, password: String!): AuthResponse!
   }
+
+   type Query {
+    fetchUser: [User!]
+  }
 `;
