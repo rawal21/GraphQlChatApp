@@ -27,7 +27,7 @@ export default function Page() {
       localStorage.setItem("senderId" , data.user.username)
 
       // Redirect to chat page
-      router.push(`/chat`);
+      router.push(`/userlist`);
 
     } catch (err: any) {
       console.log(err);

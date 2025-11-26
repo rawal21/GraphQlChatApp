@@ -8,8 +8,6 @@ export default function page() {
   const [reciver , setreciver] = useState("");
   const router = useRouter();
 
-
-
   return (
    <div className="h-screen w-full flex items-center justify-center bg-gradient-to-br from-purple-100 to-blue-100 p-4">
   

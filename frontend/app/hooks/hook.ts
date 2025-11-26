@@ -12,22 +12,17 @@ export function useSendMessage() {
   return useMutation(SEND_MESSAGE);
 }
 
-
-
 export function useLiveMessages(receiverId: string) {
   const { data, loading, error } = useSubscription(NEW_MESSAGE, {
     variables: { receiverId },
-    onError(err) {
-      console.error("Subscription error:", err.message);
-    },
   });
-    
-  console.log("data in hook" , data);
-  console.log("error in hoks" , error)
+
   return {
-    messages: data?.newMessage ? [data.newMessage] : [], // return empty array if undefined
+    data,      // <--- FIXED
     loading,
     error,
   };
 }
+
+
 
