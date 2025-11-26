@@ -6,6 +6,14 @@ export interface loginReq {
 }
 
 export interface loginRes {
-  user : User ;
-  token : string
+  login: any;
+  data : {
+      user : User ;
+      token : string
+  }
+}
+
+export interface RegisterRes {
+  register: any;
+  data : User
 }

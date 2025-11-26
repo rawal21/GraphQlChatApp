@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { useMutation } from "@apollo/client/react";
 // import { LOGIN_MUTATION } from "./service/auth/mutaion";
 import { REGISTER_MUTATION } from "../service/auth/mutaion";
+import { useRegister } from "../hooks/authhook";
 export default function Page() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState(""); // NEW field
-  const [register, { loading }] = useMutation(REGISTER_MUTATION);
+  const [register, { loading }] = useRegister();
 
   const router = useRouter();
 
@@ -19,7 +20,8 @@ export default function Page() {
       const res = await register({
         variables: { username, password },
       });
-
+       
+      if(!res.data) return null ;
       const data = res.data.register;
 
   //     // Store token

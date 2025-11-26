@@ -4,10 +4,11 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@apollo/client/react";
 import { LOGIN_MUTATION } from "./service/auth/mutaion";
+import { useLogin } from "./hooks/authhook";
 export default function Page() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState(""); // NEW field
-  const [login, { loading }] = useMutation(LOGIN_MUTATION);
+  const [login, { loading }] = useLogin();
 
   const router = useRouter();
 
@@ -18,6 +19,8 @@ export default function Page() {
       const res = await login({
         variables: { username, password },
       });
+
+       if(!res.data) return null ;
 
       const data = res.data.login;
       console.log("the data ..." , data);
